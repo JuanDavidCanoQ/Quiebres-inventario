@@ -15,3 +15,12 @@
 !/imagenes/app/
 /imagenes/app/*
 !/imagenes/app/*.webp
+!/codigo/
+/codigo/*
+!/codigo/README.md
+!/codigo/*.sql
+!/codigo/correr.py
+!/codigo/datos/
+/codigo/datos/*
+!/codigo/datos/productos.csv
+!/codigo/datos/movimiento_diario.csv

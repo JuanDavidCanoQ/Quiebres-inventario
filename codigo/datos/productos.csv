@@ -1,0 +1,121 @@
+producto,nombre,linea,precio,en_salida
+AND-001,Carpa Risco 2 personas,Dormir,357900,0
+AND-002,Carpa Risco 3 personas,Dormir,608900,1
+AND-003,Carpa Risco 4 personas,Dormir,782900,0
+AND-004,Carpa Risco 6 personas,Dormir,965900,0
+AND-005,Carpa Colibrí 2 personas,Dormir,314900,0
+AND-006,Carpa Colibrí 3 personas,Dormir,577900,0
+AND-007,Saco de dormir Quebrada 10 °C,Dormir,158900,0
+AND-008,Saco de dormir Quebrada 5 °C,Dormir,275900,1
+AND-009,Saco de dormir Quebrada 0 °C,Dormir,402900,0
+AND-010,Saco de dormir Páramo 10 °C,Dormir,174900,0
+AND-011,Saco de dormir Páramo 5 °C,Dormir,287900,0
+AND-012,Saco de dormir Páramo 0 °C,Dormir,397900,0
+AND-013,Colchoneta Quebrada plegable,Dormir,97900,0
+AND-014,Colchoneta Quebrada inflable,Dormir,243900,0
+AND-015,Colchoneta Risco plegable,Dormir,136900,0
+AND-016,Colchoneta Risco inflable,Dormir,186900,0
+AND-017,Colchoneta Laguna plegable,Dormir,148900,0
+AND-018,Hamaca Bruma sencilla,Dormir,102900,0
+AND-019,Hamaca Bruma doble,Dormir,141900,0
+AND-020,Hamaca Laguna sencilla,Dormir,115900,0
+AND-021,Hamaca Laguna doble,Dormir,146900,0
+AND-022,Morral de viaje Bruma 40 L,Cargar,326900,0
+AND-023,Morral de viaje Bruma 55 L,Cargar,416900,0
+AND-024,Morral de viaje Bruma 65 L,Cargar,552900,0
+AND-025,Morral de viaje Roble 40 L,Cargar,366900,0
+AND-026,Morral de viaje Roble 55 L,Cargar,441900,0
+AND-027,Morral de viaje Roble 65 L,Cargar,613900,0
+AND-028,Morral diario Colibrí 18 L,Cargar,124900,0
+AND-029,Morral diario Colibrí 24 L,Cargar,172900,0
+AND-030,Morral diario Colibrí 30 L,Cargar,218900,1
+AND-031,Morral diario Laguna 18 L,Cargar,134900,0
+AND-032,Morral diario Laguna 24 L,Cargar,171900,0
+AND-033,Morral diario Laguna 30 L,Cargar,240900,0
+AND-034,Morral diario Guadua 18 L,Cargar,109900,0
+AND-035,Morral diario Guadua 24 L,Cargar,198900,0
+AND-036,Canguro Guadua pequeño,Cargar,57900,0
+AND-037,Canguro Guadua grande,Cargar,85900,0
+AND-038,Canguro Colibrí pequeño,Cargar,67900,0
+AND-039,Canguro Colibrí grande,Cargar,104900,0
+AND-040,Canguro Niebla pequeño,Cargar,56900,0
+AND-041,Maleta de cabina Roble 35 L,Cargar,348900,1
+AND-042,Maleta de cabina Roble 40 L,Cargar,479900,0
+AND-043,Maleta de cabina Páramo 35 L,Cargar,300900,0
+AND-044,Maleta de cabina Páramo 40 L,Cargar,507900,0
+AND-045,Estufa portátil Páramo un puesto,Cocinar,174900,0
+AND-046,Estufa portátil Páramo dos puestos,Cocinar,271900,0
+AND-047,Estufa portátil Colibrí un puesto,Cocinar,175900,0
+AND-048,Estufa portátil Colibrí dos puestos,Cocinar,235900,0
+AND-049,Estufa portátil Quebrada un puesto,Cocinar,117900,0
+AND-050,Juego de ollas Niebla 2 personas,Cocinar,149900,0
+AND-051,Juego de ollas Niebla 4 personas,Cocinar,253900,0
+AND-052,Juego de ollas Quebrada 2 personas,Cocinar,127900,0
+AND-053,Juego de ollas Quebrada 4 personas,Cocinar,214900,0
+AND-054,Termo Risco 500 ml,Cocinar,97900,0
+AND-055,Termo Risco 1 L,Cocinar,145900,0
+AND-056,Termo Niebla 500 ml,Cocinar,68900,0
+AND-057,Termo Niebla 1 L,Cocinar,122900,0
+AND-058,Termo Arrayán 500 ml,Cocinar,86900,0
+AND-059,Termo Arrayán 1 L,Cocinar,146900,0
+AND-060,Botella Páramo 600 ml,Cocinar,49900,0
+AND-061,Botella Páramo 750 ml,Cocinar,53900,0
+AND-062,Botella Páramo 1 L,Cocinar,81900,0
+AND-063,Botella Sendero 600 ml,Cocinar,47900,0
+AND-064,Botella Sendero 750 ml,Cocinar,58900,0
+AND-065,Botella Sendero 1 L,Cocinar,86900,0
+AND-066,Botella Yarumo 600 ml,Cocinar,42900,1
+AND-067,Botella Yarumo 750 ml,Cocinar,62900,0
+AND-068,Nevera portátil Laguna 20 L,Cocinar,168900,0
+AND-069,Nevera portátil Laguna 35 L,Cocinar,361900,0
+AND-070,Nevera portátil Risco 20 L,Cocinar,191900,0
+AND-071,Nevera portátil Risco 35 L,Cocinar,331900,0
+AND-072,Linterna frontal Páramo 200 lúmenes,Iluminar,88900,0
+AND-073,Linterna frontal Páramo 350 lúmenes,Iluminar,146900,0
+AND-074,Linterna frontal Mirador 200 lúmenes,Iluminar,65900,0
+AND-075,Linterna frontal Mirador 350 lúmenes,Iluminar,137900,0
+AND-076,Linterna frontal Risco 200 lúmenes,Iluminar,85900,0
+AND-077,Linterna frontal Risco 350 lúmenes,Iluminar,163900,0
+AND-078,Lámpara de carpa Mirador de pilas,Iluminar,53900,0
+AND-079,Lámpara de carpa Mirador recargable,Iluminar,121900,0
+AND-080,Lámpara de carpa Risco de pilas,Iluminar,53900,0
+AND-081,Lámpara de carpa Risco recargable,Iluminar,118900,0
+AND-082,Lámpara de carpa Bruma de pilas,Iluminar,58900,0
+AND-083,Batería externa Quebrada 10.000 mAh,Iluminar,134900,0
+AND-084,Batería externa Quebrada 20.000 mAh,Iluminar,232900,0
+AND-085,Batería externa Yarumo 10.000 mAh,Iluminar,138900,0
+AND-086,Batería externa Yarumo 20.000 mAh,Iluminar,227900,0
+AND-087,Batería externa Bruma 10.000 mAh,Iluminar,94900,0
+AND-088,Batería externa Bruma 20.000 mAh,Iluminar,232900,0
+AND-089,Panel solar Yarumo 20 W,Iluminar,263900,0
+AND-090,Panel solar Yarumo 30 W,Iluminar,501900,0
+AND-091,Panel solar Risco 20 W,Iluminar,309900,0
+AND-092,Chaqueta impermeable Bruma hombre,Vestir,218900,0
+AND-093,Chaqueta impermeable Bruma mujer,Vestir,326900,0
+AND-094,Chaqueta impermeable Niebla hombre,Vestir,234900,0
+AND-095,Chaqueta impermeable Niebla mujer,Vestir,396900,0
+AND-096,Chaqueta impermeable Laguna hombre,Vestir,250900,0
+AND-097,Chaqueta impermeable Laguna mujer,Vestir,394900,0
+AND-098,Chaqueta impermeable Sendero hombre,Vestir,298900,0
+AND-099,Camiseta técnica Ceiba hombre,Vestir,76900,0
+AND-100,Camiseta técnica Ceiba mujer,Vestir,110900,0
+AND-101,Camiseta técnica Laguna hombre,Vestir,57900,0
+AND-102,Camiseta técnica Laguna mujer,Vestir,107900,0
+AND-103,Camiseta técnica Yarumo hombre,Vestir,61900,0
+AND-104,Camiseta técnica Yarumo mujer,Vestir,102900,0
+AND-105,Camiseta técnica Arrayán hombre,Vestir,80900,0
+AND-106,Camiseta técnica Arrayán mujer,Vestir,91900,0
+AND-107,Pantalón convertible Ceiba hombre,Vestir,184900,1
+AND-108,Pantalón convertible Ceiba mujer,Vestir,230900,0
+AND-109,Pantalón convertible Colibrí hombre,Vestir,137900,0
+AND-110,Pantalón convertible Colibrí mujer,Vestir,215900,0
+AND-111,Pantalón convertible Mirador hombre,Vestir,150900,0
+AND-112,Botas Guadua hombre,Vestir,347900,0
+AND-113,Botas Guadua mujer,Vestir,510900,0
+AND-114,Botas Sendero hombre,Vestir,277900,0
+AND-115,Botas Sendero mujer,Vestir,508900,0
+AND-116,Botas Roble hombre,Vestir,354900,0
+AND-117,Botas Roble mujer,Vestir,511900,0
+AND-118,Medias térmicas Sendero cortas,Vestir,31900,0
+AND-119,Medias térmicas Sendero largas,Vestir,43900,0
+AND-120,Medias térmicas Ceiba cortas,Vestir,31900,0
