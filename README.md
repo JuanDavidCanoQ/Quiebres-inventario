@@ -4,6 +4,8 @@
 
 **En línea:** https://quiebres-inventario.vercel.app
 
+![Quiebres de inventario en un portátil y un teléfono](imagenes/app/lamina-oscuro-es.webp)
+
 - **Venta perdida:** calcula la venta normal solo con los días en que hubo inventario y la ajusta por día de la semana.
 - **Reposición:** cruza la venta diaria, el plazo de entrega y los pedidos en camino, incluidos los atrasados.
 - **Datos propios:** acepta una tabla pegada o un CSV. El cálculo corre en el navegador y los datos no se envían.
@@ -11,7 +13,7 @@
 - **Precisión:** en 12 semestres simulados, el total estimado quedó entre 6 % por debajo y 10 % por encima de la venta perdida verdadera. Por producto, el error fue de 21 a 30 %.
 - El ejemplo es **Andarela, una empresa ficticia**. Sus productos, ventas e inventario son **datos sintéticos**, inventados desde cero.
 
-Un solo archivo `index.html` con HTML, CSS y JavaScript, sin frameworks.
+`index.html` presenta la herramienta y `app/index.html` es la aplicación. HTML, CSS y JavaScript, sin frameworks.
 
 **EN** · Web tool that estimates how much went unsold when a product ran out and suggests what to reorder first.
 
@@ -24,6 +26,6 @@ Un solo archivo `index.html` con HTML, CSS y JavaScript, sin frameworks.
 - **Accuracy:** over 12 simulated half-year periods, the estimated total fell between 6% below and 10% above the true lost sales. By product, the error was 21 to 30%.
 - The example is **Andarela, a fictional company**. Its products, sales and inventory are **synthetic data**, made up from scratch.
 
-A single `index.html` file with HTML, CSS and JavaScript, no frameworks.
+`index.html` introduces the tool and `app/index.html` is the app. HTML, CSS and JavaScript, no frameworks.
 
 © Juan David Cano · Todos los derechos reservados · All rights reserved
