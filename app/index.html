@@ -59,7 +59,9 @@
   --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   /* Medidas de la estructura */
   --nav-h:64px; --band-h:60px; --maxw:1180px; --gutter:24px;
+  color-scheme:light;
 }
+:root:has(body.theme-dark){color-scheme:dark} /* barras de desplazamiento y controles del navegador, del mismo tema */
 body.theme-dark{
   --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
   --line:#25324A; --line-strong:#374863;
@@ -83,7 +85,10 @@ html,body{margin:0;padding:0}
 :where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
 :where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
 body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
-  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* Al cambiar de tema todo pasa a la vez, sin saltos: jdc-nav.js pone la clase mientras dura */
+.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:background-color .24s ease,border-color .24s ease,color .24s ease,fill .24s ease,stroke .24s ease!important}
+::selection{background:color-mix(in srgb,var(--grad-a) 30%,transparent)}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
 /* --- Fondo: difuminados quietos --- */
@@ -109,7 +114,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
-.nav-links a{position:relative}
+.nav-links a{position:relative;transition:color .15s ease}
 .nav-links a:hover{color:var(--link)}
 /* Sección activa: la marca el script de sección activa de cada página */
 .nav-links a.active{color:var(--text);font-weight:700}
@@ -117,11 +122,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;ba
 .lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
   background:var(--panel);flex-shrink:0}
 .lang-toggle button{font-family:var(--sans);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
-  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer;transition:background-color .15s ease,color .15s ease}
 .lang-toggle button.active{background:var(--panel-2);color:var(--text)}
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
-  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.theme-toggle:hover{border-color:var(--link)}
+  padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s ease,color .15s ease}
+.theme-toggle:hover{border-color:var(--link);color:var(--link)}
+/* El botón va vacío, con aria-label. Muestra a qué tema se pasa: luna en claro, sol en oscuro. Mismo trazo que los demás íconos */
+.theme-toggle::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z'/%3E%3C/svg%3E") center/contain no-repeat}
+body.theme-dark .theme-toggle::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/%3E%3C/svg%3E")}
 .nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
   cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
 .nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
@@ -340,7 +348,7 @@ body.modal-open{overflow:hidden}
 /* --- Movimiento reducido --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a{transition:none}
+  .sec-title,.sec-head::after,.cap,.btn,.nav-home,.piece-nav a,.cambia-tema,.cambia-tema *,.cambia-tema *::before,.cambia-tema *::after{transition:none!important}
 }
 
 /* --- Impresión: la navegación no se imprime --- */
@@ -370,7 +378,7 @@ body.modal-open{overflow:hidden}
 /* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
 .gr text{font:500 12px var(--sans);fill:var(--text-dim)}
 /* JDC-EXCEPCION FIN */
-/* ===== JDC-APP v2 · INICIO · diseño común de las aplicaciones; no editar en la página ===== */
+/* ===== JDC-APP v3 · INICIO · diseño común de las aplicaciones; no editar en la página ===== */
 /* Va después de JDC-BASE y de jdc-componentes. Solo actúa dentro de <body class="app">: las páginas del portafolio no cambian.
    Colores y letra: los del portafolio. Aquí solo se agregan el acento sólido, los colores de los gráficos (validados para daltonismo en claro y oscuro) y la escala de tamaños.
    Escala: 12 rótulos · 13 tablas y controles · 14 lectura · 16 títulos de tarjeta y respuesta · 22 título de la vista · 28 cifras. Espacios: 4 · 8 · 12 · 16 · 20 · 28. Guía: APLICACIONES.md */
@@ -380,7 +388,7 @@ body.app{
   --grad-a:#4560CF; --grad-b:#4560CF; --grad:var(--ac); --on-grad:var(--on-ac);
   --s2:#C27A0E; --s3:#8E3F8F; --s4:#12A08C; --s0:#97A3B8;
   --mint:#12865C; --red:#D6432E; --orange-fill:#D97A26;
-  --shadow:0 1px 2px rgba(27,34,51,.04); --shadow-hover:0 6px 20px rgba(27,34,51,.08); --shadow-accent:none; --shadow-pop:0 24px 70px rgba(27,34,51,.28); --scrim:rgba(27,34,51,.32);
+  --shadow:0 1px 2px rgba(27,34,51,.04),0 10px 24px -20px rgba(27,34,51,.22); --shadow-hover:0 6px 20px rgba(27,34,51,.08); --shadow-accent:none; --shadow-pop:0 24px 70px rgba(27,34,51,.28); --scrim:rgba(27,34,51,.32);
   --mono:var(--sans);
   --fs-label:12px; --fs-small:13px; --fs-ui:13px; --fs-body:14px; --fs-lead:16px; --fs-h3:16px; --fs-h2:16px; --fs-display:28px; --fs-h1:22px;
   --r-xs:3px; --r-sm:8px; --r-md:12px; --r-lg:16px; --lado:236px;
@@ -418,12 +426,12 @@ body.app .panel:hover{transform:none;box-shadow:var(--shadow)}
 .ap-fin{display:grid;gap:2px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .ap-fin :is(a,button){min-height:32px;font-size:var(--fs-ui)}
 .ap-barra{display:flex;flex-direction:column;gap:16px}
-@media (min-width:861px) and (max-height:820px){.ap-riel{gap:12px;padding-block:14px 10px}.ap-barra{gap:12px}.men a{min-height:33px}.ap-fin{padding-top:8px}.ap-fin :is(a,button){min-height:30px}}
 .ap-mas{display:none}
 body.plegado .ap-riel{padding-inline:14px}
 body.plegado :is(.ap-marca > span:last-child,.ap-busca :is(span,kbd),.men > span,.men a > span,.ap-fin :is(a,button) > span){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.plegado .ap-marca{padding:0 4px}
 body.plegado :is(.ap-busca,.men a,.ap-fin :is(a,button)){justify-content:center;padding:0}
+body.theme-dark .ap-tema .t-claro,body:not(.theme-dark) .ap-tema .t-oscuro{display:none}
 body.plegado #plegar .ic{transform:scaleX(-1)}
 body.plegado .cuenta{position:absolute;top:0;right:0}
 .ap-pag{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:100vh;padding:20px 28px 14px 16px}
@@ -468,9 +476,9 @@ body.app .ap-fil input{padding:4px 6px;border-color:transparent;background:var(-
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 body.app .panel{display:flex;flex-direction:column;min-width:0;padding:18px 20px;border-radius:var(--r-lg);box-shadow:var(--shadow)}
 body.app .panel :where(p,li,dd){font-size:var(--fs-ui);line-height:1.5}
-.vista :is(h2,h3,h4){margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.4;color:var(--text)}
+.vista :is(h2,h3,h4){text-wrap:balance;margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.4;color:var(--text)}
 .vista :is(h3,h4){font-size:var(--fs-body)}
-.sub,body.app .panel .sub{margin:2px 0 0;font-size:var(--fs-ui);line-height:1.5;color:var(--text-faint)}
+.sub,body.app .panel .sub{text-wrap:pretty;margin:2px 0 0;font-size:var(--fs-ui);line-height:1.5;color:var(--text-faint)}
 body.app .vnote{margin:8px 0 0;font-size:var(--fs-label);line-height:1.5;color:var(--text-faint)}
 /* Encabezado: el título cede espacio y salta de línea antes que el control. El control no empuja: todos los títulos de una fila quedan a la misma altura */
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 16px}
@@ -500,10 +508,14 @@ body.app .kpi b{margin:2px 0 4px;font-size:var(--fs-display);font-weight:700;lin
 .sube,body.app .kpi .dl.sube,table.vg td .sube{color:var(--mint-text)}
 .cae,body.app .kpi .dl.cae,table.vg td .cae{color:var(--red-text)}
 body.app button.kpi{position:relative;cursor:pointer}
-body.app button.kpi:hover{background:color-mix(in srgb,var(--panel-2) 60%,var(--panel))}
-body.app button.kpi[aria-pressed=true]{background:var(--ac-suave)}
-button.kpi[aria-pressed=true]::after{content:'';position:absolute;inset:auto 20px 0;height:3px;border-radius:var(--r-xs) var(--r-xs) 0 0;background:var(--ac)}
-button.kpi:focus-visible{z-index:1;outline-offset:-3px}
+/* Lo elegido se marca igual en todas partes (menú, listas y cifras): un fondo suave con esquinas redondas */
+button.kpi::before{content:'';position:absolute;inset:6px;border-radius:var(--r-md)}
+button.kpi > *{position:relative}
+button.kpi:hover::before{background:color-mix(in srgb,var(--panel-2) 70%,var(--panel))}
+button.kpi[aria-pressed=true]::before{background:var(--ac-suave)}
+button.kpi[aria-pressed=true] > span:first-child{color:var(--text)}
+button.kpi:focus-visible{z-index:1;outline:none}
+button.kpi:focus-visible::before{outline:2px solid var(--grad-a)}
 body.app button.kpi[aria-pressed=true] .dl small{color:var(--text-dim)}
 body.app .kpi b small{font-size:var(--fs-ui);font-weight:600;color:var(--text-faint)}
 /* Tarjeta principal: las cifras son la pestaña del gráfico que tienen debajo */
@@ -552,7 +564,8 @@ body.app .estado{align-self:center;padding:2px 9px;font:600 var(--fs-label)/1.5 
 /* Campos y botones: 36 px de alto */
 body.app :is(select,textarea,input):where(:not([type=radio],[type=checkbox],[type=file])){max-width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background-color:var(--panel);font:500 var(--fs-ui)/1.5 var(--sans);color:var(--text)}
 body.app :is(select,textarea,input):where(:hover:not(:disabled)){border-color:var(--line-strong)}
-body.app select{padding-right:28px;appearance:none;text-overflow:ellipsis;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--text-faint) 50%),linear-gradient(-45deg,transparent 50%,var(--text-faint) 50%);background-position:right 15px top 50%,right 11px top 50%;background-size:4px 4px;background-repeat:no-repeat}
+body.app select{padding-right:28px;appearance:none;text-overflow:ellipsis;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235B6B86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.7 6 7.7 9 4.7'/%3E%3C/svg%3E");background-position:right 9px center;background-size:12px 12px;background-repeat:no-repeat}
+body.app.theme-dark select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239AA7BF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.7 6 7.7 9 4.7'/%3E%3C/svg%3E")}
 body.app select option{background:var(--panel);color:var(--text)}
 body.app textarea{width:100%;resize:vertical}
 body.app :is(select,.btn,input):disabled{opacity:.5;cursor:not-allowed}
@@ -573,6 +586,8 @@ body.app .btn.primary{border-color:transparent;background:var(--ac);color:var(--
 body.app .btn.primary:hover{color:var(--on-ac)}
 body.app .case-more{padding:4px 10px;border:1px solid transparent;cursor:pointer;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.5 var(--sans);color:var(--link)}
 body.app .case-more:hover{background:var(--ac-suave)}
+.ira{padding:2px 6px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.4 var(--sans);color:var(--link);cursor:pointer}
+.ira:hover{background:var(--ac-suave)}
 .enl{font-weight:600;white-space:nowrap;color:var(--link)}
 .seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-sm);background:var(--panel-2)}
 .seg label{position:relative;padding:4px 12px;border-radius:var(--r-xs);font-size:var(--fs-ui);font-weight:600;line-height:1.5;color:var(--text-dim);cursor:pointer}
@@ -584,6 +599,7 @@ body.app .gr-w{flex:1 1 var(--alto,220px);min-height:var(--alto,220px);margin-to
 body.app .gr-w .gr{position:absolute;inset:0;height:100%;touch-action:pan-y}
 body.app .gr text{font:500 var(--fs-label) var(--sans);fill:var(--text-faint)}
 body.app .gr text:is(.va,.fi,.et){font-weight:700;fill:var(--text)}
+body.app .gr line{shape-rendering:crispEdges}
 body.app .gr .toca{cursor:pointer}
 body.app .ley{gap:4px 16px;margin-top:8px;font:500 var(--fs-label)/1.5 var(--sans)}
 .ley i.ba{width:9px;height:9px}
@@ -645,14 +661,106 @@ body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
 #palL .ic{color:var(--text-faint)}
 #palN{margin:0;padding:18px 20px;font-size:var(--fs-ui);color:var(--text-dim)}
 @media (prefers-reduced-motion:no-preference){
-  @keyframes ap-entra{from{opacity:0;transform:translateY(6px)}}
+  @keyframes ap-entra{from{opacity:0;transform:translateY(4px)}}
   @keyframes ap-lado{from{opacity:0;transform:translateX(24px)}}
-  .vista.nueva > *{animation:ap-entra .32s cubic-bezier(.2,.7,.2,1) backwards}
-  .vista.nueva > :nth-child(2){animation-delay:.04s}
-  .vista.nueva > :nth-child(n+3){animation-delay:.08s}
+  .vista.nueva > *,.uno > .panel.a{animation:ap-entra .24s cubic-bezier(.2,.7,.2,1) backwards}
   body.app .modal-back.open .modal{animation:ap-lado .24s cubic-bezier(.2,.7,.2,1)}
   body.app .pal.open .modal{animation-name:ap-entra}
-  .men a,.ir,.met,.ap-util button,body.app .kpi,.barra i,.medidor i{transition:background-color .15s,color .15s,width .35s}
+  .men a,.ir,.met,.ira,.tabs-b button,.ap-util > :is(button,a),body.app .btn,button.kpi::before,.barra i,.medidor i,.met-b i{transition:background-color .16s,border-color .16s,color .16s,width .35s cubic-bezier(.2,.7,.2,1)}
+}
+/* Espacio de trabajo: en computador la página no se desplaza. El menú, el título y los filtros quedan quietos y la vista ocupa el resto de la pantalla.
+   Los gráficos toman el alto que haya. Si una tabla o una lista es más larga, se mueve solo ella, con sus títulos fijos. Mínimo previsto: portátil de 14 pulgadas (1280 × 600 dentro del navegador) */
+.tabs-b{display:none}
+.corre,.tw{position:relative}
+@media (min-width:861px){
+  body.app{height:100vh;height:100dvh;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .ap-riel{position:relative;height:auto;min-height:0;border-right:1px solid var(--line);background:color-mix(in srgb,var(--panel) 60%,var(--ink))}
+  .ap-pag{height:100%;min-height:0;padding:18px 24px 12px;overflow:hidden}
+  .ap-pag > *{flex:none}
+  .ap-pag > .vista{flex:1 1 0;min-height:0;margin:-3px;padding:3px;overflow:auto}
+  .ap-pie{margin-top:0;padding-top:0}
+  .corre,.tw,.ap-riel,.modal,.vista{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+}
+@media (min-width:1181px){
+  .ap-pag > .vista{overflow:hidden}
+  .vista > *,.cont > *{flex:none}
+  .vista > :is(.grid,.cont,.panel.crece),.cont > .grid{flex:1 1 0;min-height:0}
+  .vista .grid{grid-template-rows:minmax(0,1fr)}
+  :is(.grid,.col,.dos,.tabs) > *{min-height:0}
+  :is(.col,.col > .tabs:not(.uno)) > .panel{flex:0 1 auto}
+  :is(.col,.col > .tabs:not(.uno)) > .crece{flex:1 1 0}
+  .col > .tabs:not(.uno) > .justa{flex:none}
+  body.app .vista .panel{overflow:hidden}
+  body.app .vista .panel > *{flex:none}
+  body.app .vista .panel > :is(.tw,.corre),.cue > .corre{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+  body.app .vista .panel > .cue{flex:1 1 0;min-height:0}
+  .cue > *{flex:none}
+  .cue > .crece{flex:1 1 0;min-height:0}
+  body.app .vista .panel > .crece{flex:1 1 0;gap:0;min-height:0}
+  .vista > .panel{flex:0 1 auto;min-height:0}
+  .vista > .corre{flex:0 1 auto;min-height:0;overflow:auto}
+  body.app .vista .panel.rueda{overflow:auto}
+  body.app .vista :is(.panel,.cue,.col) > .gr-w{flex:1 1 0;min-height:var(--min,104px)}
+  .tw.alta{max-height:none}
+  .modal .tw.alta{max-height:none;overflow:visible}
+  .vista .tw thead th{position:sticky;top:0;z-index:2;background:var(--panel)}
+  .vista .tw tfoot :is(th,td){position:sticky;bottom:0;z-index:1;background:var(--panel)}
+  /* Borde que se apaga donde la lista sigue: avisa que hay más */
+  .vista :is(.tw,.corre).sigue-ab{mask-image:linear-gradient(to top,transparent,#000 28px)}
+}
+/* Pestañas: en pantallas bajas las tarjetas de un grupo comparten el espacio y se ven de a una; en las altas se ven todas. Lo decide jdc-app.js con la clase «uno». «muy»: solo se ven todas desde 1040 px de alto. «fija»: siempre con pestañas en computador */
+.tabs{display:contents}
+.tabs.uno{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.col > .tabs.uno{flex:1 1 0}
+.uno > .tabs-b{display:flex;flex:none;gap:20px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs-b button{position:relative;flex:none;padding:13px 5px 11px;margin:0 -5px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.4 var(--sans);color:var(--text-faint);cursor:pointer}
+.tabs-b button:hover{color:var(--text)}
+.tabs-b button[aria-selected=true]{color:var(--text)}
+.tabs-b button[aria-selected=true]::after{content:'';position:absolute;inset:auto 5px 0;height:2px;background:var(--text)}
+.tabs-b button:focus-visible{outline-offset:-3px}
+body.app .vista .uno > .panel{flex:1 1 0;padding-top:14px;border:0;border-radius:0;background:none;box-shadow:none}
+.uno > .panel:not(.a){display:none!important}
+/* El nombre de la pestaña ya es el título: se conserva para lectores de pantalla */
+.uno > .panel > h2:first-child,.uno > .panel > .cab > h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.uno > .panel > .cab:has(> h2){flex-wrap:nowrap;justify-content:flex-end}
+.uno > .panel > .cab:has(> h2):has(+ .sub){height:0;gap:0;z-index:1}
+.uno > .panel > .cab:has(> h2):has(+ .sub) > .fila{align-self:flex-start;margin-top:-6px}
+.uno > .panel > .cab:has(> h2) + .sub{max-width:calc(100% - 110px)}
+@media (min-width:1181px) and (min-height:860px){.fin{order:1}}
+/* Portátiles: menos aire entre líneas, la misma letra */
+@media (min-width:861px) and (max-height:859px){
+  .ap-riel{gap:11px;padding-block:14px 9px}
+  .ap-barra{gap:9px}
+  .men a{min-height:32px}
+  .ap-fin{padding-top:8px}
+  .ap-fin :is(a,button){min-height:29px}
+  .ap-pag{gap:12px;padding-top:14px}
+  .vista,.cont,.col{gap:12px}
+  body.app .grid,.dos{gap:12px}
+  body.app .kpi{padding-block:11px 12px}
+  body.app .kpi b{margin:0 0 2px;font-size:var(--fs-h1)}
+  body.app .panel:not(.heroe){padding:14px 18px}
+  .cue{padding:13px 18px 14px}
+  body.app table.vg tbody :is(th,td){padding-block:7px}
+  .lee{line-height:1.45}
+}
+@media (min-width:861px) and (max-height:719px){
+  .ap-riel{gap:8px;padding-block:10px 6px}
+  .ap-barra{gap:5px}
+  .ap-logo{width:32px;height:32px}
+  .ap-busca{height:32px}
+  .men{gap:1px}
+  .men a{min-height:29px}
+  .men > span{padding-bottom:0}
+  .ap-fin{gap:0;padding-top:6px}
+  .ap-fin :is(a,button){min-height:26px}
+  .ap-pag{gap:10px;padding-block:11px 9px}
+  .vista,.cont{gap:10px}
+  .ap-fil .g{min-height:36px}
+  .ap-fil > .btn{height:36px}
+  body.app .kpi{padding-block:8px 9px}
+  body.app table.vg tbody :is(th,td){padding-block:6px}
+  .ap-pie{display:none}
 }
 @media (max-width:1500px){
   body.app .kpi{padding-inline:16px}
@@ -662,7 +770,7 @@ body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
 @media (max-width:1180px){
   .ap-pag{padding-inline:12px 20px}
   .ap-util button > span{display:none}
-  body.app .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  body.app .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   body.app .kpi b{font-size:var(--fs-h1)}
   body.app .grid > :is([class^=c-],[class*=" c-"]){grid-column:1/-1}
 }
@@ -680,8 +788,9 @@ body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
   .cuenta{position:absolute;top:0;right:10px;margin:0}
   .aviso{bottom:84px;width:max-content}
   .ap-pag{gap:14px;min-height:0;padding:12px 16px 14px}
-  .ap-cab{gap:12px}
-  .ap-util{width:100%}
+  .ap-cab{display:contents}
+  .ap-cab > :first-child{position:sticky;top:0;z-index:10;margin:0 -16px;padding:8px 16px;background:color-mix(in srgb,var(--ink) 94%,transparent);backdrop-filter:blur(10px)}
+  .ap-util{order:-1;width:100%}
   .ap-util .solo-ancho{display:none}
   .ap-util .lang-toggle{margin-left:auto}
   .ap-fil{display:grid;grid-template-columns:1fr 1fr;align-self:stretch}
@@ -732,7 +841,7 @@ body.app .kpi{grid-column:auto!important}
 .mas-l a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--r-md);font-size:var(--fs-ui);font-weight:600;line-height:1.3;text-decoration:none;color:var(--text)}
 .mas-l a[aria-current]{border-color:var(--ac);background:var(--ac-suave)}
 @media print{body.app{display:block}.ap-riel,.ap-util,.ap-fil{display:none!important}}
-/* ===== JDC-APP v2 · FIN ===== */
+/* ===== JDC-APP v3 · FIN ===== */
 /* ===== Estilos propios de la aplicación ===== */
 /* Solo lo propio de quiebres. El marco, las cifras, las tarjetas, los filtros y las tablas salen de jdc-app.css */
 #ranking{margin:8px -10px 0}
@@ -750,7 +859,15 @@ table.rep td:nth-child(9){font-weight:700;color:var(--text)}
 body.app table.vg td.mal{color:var(--red-text);font-weight:600}
 #leyProd i.ba{background:var(--red);opacity:.35}
 #verdad{margin-top:16px}
+@media (min-width:1181px) and (max-height:859px){#gInv,#gVta{--min:84px;margin-top:6px}
+body.app .panel:has(> #gVta){flex-grow:1.25}
+body.app .panel:has(> :is(#gInv,#gVta)){padding-block:10px}
+#leyProd{margin-top:4px}}
+@media (min-width:1181px) and (max-height:719px){.panel:has(> :is(#gInv,#gVta)) > .sub{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (max-width:1180px){table.rep :is(th,td):is(:nth-child(4),:nth-child(7),:nth-child(8)){display:none}}
+/* Con tus propios datos en un portátil: el cuadro se acorta y los botones quedan siempre a la vista */
+@media (min-width:1181px) and (max-height:859px){#pegar{height:96px}
+#propios .fila{position:sticky;bottom:-14px;margin-bottom:-14px;padding-block:10px 14px;background:var(--panel)}}
 @media (max-width:860px){#producto{width:100%}
 #tCarga :is(th,td):nth-child(5){display:none}
 table.rep tbody th{white-space:normal;min-width:92px}
@@ -771,18 +888,19 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
 <nav class="ap-riel" id="menu" aria-label="Vistas" data-es-aria="Vistas" data-en-aria="Views"><div class="ap-marca"><span class="ap-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6M9 12.500h5"/><circle cx="18.300" cy="5.700" r="2.300" fill="currentColor" stroke="none"/></g></svg></span><span><b data-es="Quiebres" data-en="Stockouts">Quiebres</b><small data-es="Andarela, empresa ficticia" data-en="Andarela, fictional company">Andarela, empresa ficticia</small></span></div><button class="ap-busca" id="verPal" type="button" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span data-es="Buscar" data-en="Search">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button><div class="ap-barra"><div class="men"><a href="#vista-perdida" data-v="perdida" data-n-es="Venta perdida" data-n-en="Lost sales" data-q-es="¿Cuánto se dejó de vender por falta de producto?" data-q-en="How much went unsold because stock ran out?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.800 19.500h18.400zM12 10v4.500M12 17h.01"/></svg><span data-es="Venta perdida" data-en="Lost sales">Venta perdida</span></a><a href="#vista-producto" data-v="producto" data-n-es="Productos" data-n-en="Products" data-q-es="¿Cuándo se agotó cada producto y qué se habría vendido?" data-q-en="When did each product run out, and what would have sold?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/></svg><span data-es="Productos" data-en="Products">Productos</span></a><a href="#vista-reposicion" data-v="reposicion" data-n-es="Reposición" data-n-en="Reorder" data-q-es="¿Qué conviene pedir primero y cuánto?" data-q-en="What should be ordered first, and how much?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9.500h4l3 3.500v3h-7M7 19a1.700 1.700 0 1 0 0-3.400A1.700 1.700 0 0 0 7 19zM17.500 19a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400z"/></svg><span data-es="Reposición" data-en="Reorder">Reposición</span></a></div><div class="men"><span data-es="Origen" data-en="Source">Origen</span><a href="#vista-datos" data-v="datos" data-n-es="Datos" data-n-en="Data" data-q-es="¿Con qué datos se calcula?" data-q-en="What data is used?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="2.800"/><path d="M4.500 6v12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800V6M4.500 12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800"/></svg><span data-es="Datos" data-en="Data">Datos</span></a></div></div><div class="ap-fin"><a data-int href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span data-es="Volver a la página" data-en="Back to the page">Volver a la página</span></a><a class="ap-jdc" data-int href="https://jdc-portafolio.vercel.app"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="7.500"/><circle cx="11" cy="13" r="2.600" fill="currentColor"/><circle cx="19" cy="5.500" r="1.400" fill="currentColor"/></svg><span data-es="Inicio del portafolio" data-en="Portfolio home">Inicio del portafolio</span></a><button type="button" id="plegar" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="15" rx="2.500"/><path d="M9.500 4.500v15M16 9.500 13.500 12l2.500 2.500"/></svg><span data-es="Plegar el menú" data-en="Collapse menu">Plegar el menú</span></button></div></nav>
 <main class="ap-pag" id="contenido">
-<header class="ap-cab"><div><div class="ap-tit"><h1 id="vTit" tabindex="-1"></h1><span class="origen estado sint">Datos sintéticos</span></div><p id="vPreg"></p></div><div class="ap-util" role="group" aria-label="Herramientas" data-es-aria="Herramientas" data-en-aria="Tools"><button type="button" id="verReglas" aria-label="Cómo se calcula" data-es-aria="Cómo se calcula" data-en-aria="How it is calculated"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><span data-es="Cómo se calcula" data-en="How it is calculated">Cómo se calcula</span></button><button type="button" id="descargar" aria-label="Descargar el pedido sugerido en Excel" data-es-aria="Descargar el pedido sugerido en Excel" data-en-aria="Download the suggested order in Excel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4.500 20h15"/></svg></button><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div><button type="button" id="tema" class="ap-tema" aria-label="Cambiar entre claro y oscuro" data-es-aria="Cambiar entre claro y oscuro" data-en-aria="Switch between light and dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div></header>
+<header class="ap-cab"><div><div class="ap-tit"><h1 id="vTit" tabindex="-1"></h1><span class="origen estado sint">Datos sintéticos</span></div><p id="vPreg"></p></div><div class="ap-util" role="group" aria-label="Herramientas" data-es-aria="Herramientas" data-en-aria="Tools"><button type="button" id="verReglas" aria-label="Cómo se calcula" data-es-aria="Cómo se calcula" data-en-aria="How it is calculated"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><span data-es="Cómo se calcula" data-en="How it is calculated">Cómo se calcula</span></button><button type="button" id="descargar" aria-label="Descargar el pedido sugerido en Excel" data-es-aria="Descargar el pedido sugerido en Excel" data-en-aria="Download the suggested order in Excel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4.500 20h15"/></svg></button><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div><button type="button" id="tema" class="ap-tema" aria-label="Cambiar entre claro y oscuro" data-es-aria="Cambiar entre claro y oscuro" data-en-aria="Switch between light and dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="t-oscuro"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g><g class="t-claro"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></g></svg></button></div></header>
 <div class="vista" id="v-perdida" hidden><div class="lee" aria-live="polite"><b id="lectura"></b><p id="lectura2"></p></div><div class="grid"><article class="panel heroe c-8"><div class="kpis" id="kPerdida" role="group" aria-label="Cifra que muestra el gráfico" data-es-aria="Cifra que muestra el gráfico" data-en-aria="Figure shown in the chart"></div><div class="cue"><div class="cab"><h2 id="semTit"></h2><div class="fila"><button class="case-more" type="button" id="verSem" data-es="Ver los datos" data-en="View the data">Ver los datos</button></div></div><p class="sub" id="semSub"></p><div class="gr-w" id="gSem" style="--alto:280px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div></div></article>
-<article class="panel c-4"><h2 data-es="Productos que más perdieron" data-en="Largest losses by product">Productos que más perdieron</h2><p class="sub" data-es="Elige uno para ver su historia" data-en="Choose one to see its history">Elige uno para ver su historia</p><div id="ranking" role="radiogroup" aria-label="Producto para ver en detalle" data-es-aria="Producto para ver en detalle" data-en-aria="Product to view in detail"></div><a class="btn sigue" href="#vista-producto" data-v="producto"><span data-es="Ver la historia del producto" data-en="See the product’s history">Ver la historia del producto</span></a></article>
+<article class="panel c-4"><h2 data-es="Productos que más perdieron" data-en="Largest losses by product">Productos que más perdieron</h2><p class="sub" data-es="Elige uno para ver su historia" data-en="Choose one to see its history">Elige uno para ver su historia</p><div id="ranking" class="corre" role="radiogroup" aria-label="Producto para ver en detalle" data-es-aria="Producto para ver en detalle" data-en-aria="Product to view in detail"></div><a class="btn sigue" href="#vista-producto" data-v="producto"><span data-es="Ver la historia del producto" data-en="See the product’s history">Ver la historia del producto</span></a></article>
 </div></div>
 <div class="vista" id="v-producto" hidden><div class="ap-fil una"><div class="g"><label for="producto" data-es="Producto" data-en="Product">Producto</label><select id="producto"></select></div></div><div class="lee" id="prodTexto" aria-live="polite"></div><div class="kpis" id="kProd"></div><div class="grid"><div class="col c-8"><article class="panel crece "><h2 data-es="Inventario al cierre de cada día" data-en="Closing inventory by day">Inventario al cierre de cada día</h2><p class="sub" data-es="En unidades. La franja roja marca los días sin producto." data-en="In units. The red band marks days out of stock.">En unidades. La franja roja marca los días sin producto.</p><div class="gr-w" id="gInv" style="--alto:150px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div></article>
 <article class="panel crece "><h2 data-es="Venta de cada día" data-en="Daily sales">Venta de cada día</h2><p class="sub" data-es="En unidades. La línea punteada es lo que se habría vendido." data-en="In units. The dashed line is what would have sold.">En unidades. La línea punteada es lo que se habría vendido.</p><div class="gr-w" id="gVta" style="--alto:170px"><svg class="gr" role="img" aria-label=""></svg><div class="gr-tip"></div></div><div class="ley" id="leyProd"></div></article>
-</div><div class="col c-4"><article class="panel "><h2 data-es="Cómo está hoy" data-en="Where it stands today">Cómo está hoy</h2><div class="tw" tabindex="0" role="group" aria-label="Situación de hoy" data-es-aria="Situación de hoy" data-en-aria="Situation today"><table class="vg densa" id="tHoy"></table></div></article>
-<article class="panel crece "><h2 data-es="Cada periodo sin inventario" data-en="Each period out of stock">Cada periodo sin inventario</h2><div id="epsCaja"><div class="tw" tabindex="0" role="group" aria-label="Periodos sin inventario" data-es-aria="Periodos sin inventario" data-en-aria="Periods out of stock"><table class="vg densa" id="tEps"></table></div></div><p id="sinEps" class="sub" hidden></p></article>
+</div><div class="col c-4"><div class="tabs"><article data-t-es="Hoy" data-t-en="Today" class="panel "><h2 data-es="Cómo está hoy" data-en="Where it stands today">Cómo está hoy</h2><div class="tw" tabindex="0" role="group" aria-label="Situación de hoy" data-es-aria="Situación de hoy" data-en-aria="Situation today"><table class="vg densa" id="tHoy"></table></div></article>
+<article data-t-es="Veces que faltó" data-t-en="Times it ran out" class="panel crece "><h2 data-es="Cada periodo sin inventario" data-en="Each period out of stock">Cada periodo sin inventario</h2><div id="epsCaja" class="corre"><div class="tw" tabindex="0" role="group" aria-label="Periodos sin inventario" data-es-aria="Periodos sin inventario" data-en-aria="Periods out of stock"><table class="vg densa" id="tEps"></table></div></div><p id="sinEps" class="sub" hidden></p></article>
+</div>
 </div></div></div>
 <div class="vista" id="v-reposicion" hidden><div class="ap-fil ajustes" role="group" aria-label="Ajustes del pedido" data-es-aria="Ajustes del pedido" data-en-aria="Order settings"><div class="g"><label for="servicio" data-es="Nivel de servicio" data-en="Service level">Nivel de servicio</label><select id="servicio"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="98">98 %</option></select></div><div class="g"><label for="revision" data-es="Un pedido cada" data-en="One order every">Un pedido cada</label><span class="con-u"><input type="number" id="revision" min="1" max="120" step="1" value="14" inputmode="numeric"><span data-es="días" data-en="days">días</span></span></div><div class="g"><label for="temporada" data-es="Temporada" data-en="Season">Temporada</label><span class="con-u"><input type="number" id="temporada" min="-90" max="300" step="5" value="0" inputmode="decimal"><span>%</span></span></div><div class="g"><label for="atraso" data-es="Lo atrasado llega en" data-en="Late orders arrive in">Lo atrasado llega en</label><span class="con-u"><input type="number" id="atraso" min="1" max="120" step="1" value="7" inputmode="numeric"><span data-es="días" data-en="days">días</span></span></div><div class="g"><label for="plazo" data-es="Plazo por defecto" data-en="Default lead time">Plazo por defecto</label><span class="con-u"><input type="number" id="plazo" min="1" max="365" step="1" value="30" inputmode="numeric"><span data-es="días" data-en="days">días</span></span></div></div><div class="lee" id="repTexto" aria-live="polite"></div><div class="kpis" id="kRep"></div><div class="grid"><article class="panel c-12"><div class="cab"><h2 data-es="Orden sugerido" data-en="Suggested order">Orden sugerido</h2><div class="fila"><button class="btn" type="button" id="aCsv" data-es="Descargar CSV" data-en="Download CSV">Descargar CSV</button><button class="btn primary" type="button" id="aExcel" data-es="Descargar Excel" data-en="Download Excel">Descargar Excel</button></div></div><div class="tw alta" tabindex="0" role="group" aria-label="Tabla de reposición" data-es-aria="Tabla de reposición" data-en-aria="Reorder table"><table class="vg densa rep" id="tRep"></table></div><p id="repVacia" class="vacio" hidden></p></article>
 </div></div>
-<div class="vista" id="v-datos" hidden><div id="datosNota" class="lee"></div><div class="kpis" id="kDatos" style="--kpi-cols:3"></div><div class="grid"><article class="panel c-4"><h2 data-es="Origen" data-en="Source">Origen</h2><div id="fuentes" role="radiogroup" aria-label="Origen de los datos" data-es-aria="Origen de los datos" data-en-aria="Data source"><label class="opc"><input type="radio" name="fuente" value="andarela" checked><span><b data-es="Andarela, empresa ficticia" data-en="Andarela, a fictional company">Andarela, empresa ficticia</b><span data-es="Equipo para acampar y viajar. Sus ventas, precios e inventarios se inventaron desde cero." data-en="Camping and travel gear. Its sales, prices and inventory were made up from scratch.">Equipo para acampar y viajar. Sus ventas, precios e inventarios se inventaron desde cero.</span></span></label><label class="opc"><input type="radio" name="fuente" value="propio"><span><b data-es="Mis datos" data-en="My data">Mis datos</b><span data-es="Pega una tabla o abre un CSV" data-en="Paste a table or open a CSV">Pega una tabla o abre un CSV</span></span></label></div><p id="ficha" hidden></p><div id="propios" hidden><label for="pegar" data-es="Una fila por día y producto, con títulos en la primera fila" data-en="One row per day and product, with headings in the first row">Una fila por día y producto, con títulos en la primera fila</label><textarea id="pegar" rows="8" spellcheck="false" autocomplete="off" aria-describedby="estadoDatos" placeholder="fecha&#9;producto&#9;venta&#9;inventario&#10;2026-11-01&#9;Termo 1 L&#9;6&#9;42&#10;2026-11-02&#9;Termo 1 L&#9;9&#9;33"></textarea><div class="fila"><button class="btn primary" type="button" id="usar" data-es="Usar estos datos" data-en="Use this data">Usar estos datos</button><label class="btn" for="archivo"><span data-es="Abrir CSV" data-en="Open CSV">Abrir CSV</span></label><input class="sr-only" type="file" id="archivo" accept=".csv,.txt,.tsv" aria-label="Abrir un archivo CSV" data-es-aria="Abrir un archivo CSV" data-en-aria="Open a CSV file"></div><p class="vnote" id="estadoDatos" role="status"></p></div><div class="cols-c"><h3 data-es="Columnas que lee, mínimo 28 días" data-en="Columns it reads, at least 28 days">Columnas que lee, mínimo 28 días</h3><div class="tw" tabindex="0" role="group" aria-label="Columnas que lee" data-es-aria="Columnas que lee" data-en-aria="Columns it reads"><table class="vg densa cols"><thead><tr><th scope="col" data-es="Columna" data-en="Column">Columna</th><th scope="col" data-es="Qué lleva" data-en="What it holds">Qué lleva</th></tr></thead><tbody><tr><th scope="row" data-es="Fecha" data-en="Date">Fecha</th><td data-es="Un día por fila" data-en="One day per row">Un día por fila</td></tr><tr><th scope="row" data-es="Producto" data-en="Product">Producto</th><td data-es="Nombre o código" data-en="Name or code">Nombre o código</td></tr><tr><th scope="row" data-es="Venta" data-en="Sales">Venta</th><td data-es="Unidades vendidas ese día" data-en="Units sold that day">Unidades vendidas ese día</td></tr><tr><th scope="row" data-es="Inventario" data-en="Inventory">Inventario</th><td data-es="Unidades al cierre del día" data-en="Units at the end of the day">Unidades al cierre del día</td></tr><tr><th scope="row" data-es="Precio" data-en="Price">Precio</th><td data-es="Opcional: permite ver la venta perdida en pesos" data-en="Optional: shows lost sales as money">Opcional: permite ver la venta perdida en pesos</td></tr><tr><th scope="row" data-es="Plazo" data-en="Lead time">Plazo</th><td data-es="Opcional: días que tarda el proveedor" data-en="Optional: days the supplier takes">Opcional: días que tarda el proveedor</td></tr><tr><th scope="row" data-es="En camino" data-en="On order">En camino</th><td data-es="Opcional: unidades ya pedidas" data-en="Optional: units already ordered">Opcional: unidades ya pedidas</td></tr><tr><th scope="row" data-es="Llegada" data-en="Arrival">Llegada</th><td data-es="Opcional: fecha o días que faltan" data-en="Optional: a date or the days left">Opcional: fecha o días que faltan</td></tr></tbody></table></div></div><p class="lee" data-es="El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página." data-en="The calculation runs in your browser: the data is not sent or stored, and it is erased when you reload the page.">El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página.</p></article>
+<div class="vista" id="v-datos" hidden><div id="datosNota" class="lee"></div><div class="kpis" id="kDatos" style="--kpi-cols:3"></div><div class="grid"><article class="panel rueda c-4"><h2 data-es="Origen" data-en="Source">Origen</h2><div id="fuentes" role="radiogroup" aria-label="Origen de los datos" data-es-aria="Origen de los datos" data-en-aria="Data source"><label class="opc"><input type="radio" name="fuente" value="andarela" checked><span><b data-es="Andarela, empresa ficticia" data-en="Andarela, a fictional company">Andarela, empresa ficticia</b><span data-es="Equipo para acampar y viajar. Sus ventas, precios e inventarios se inventaron desde cero." data-en="Camping and travel gear. Its sales, prices and inventory were made up from scratch.">Equipo para acampar y viajar. Sus ventas, precios e inventarios se inventaron desde cero.</span></span></label><label class="opc"><input type="radio" name="fuente" value="propio"><span><b data-es="Mis datos" data-en="My data">Mis datos</b><span data-es="Pega una tabla o abre un CSV" data-en="Paste a table or open a CSV">Pega una tabla o abre un CSV</span></span></label></div><p id="ficha" hidden></p><div id="propios" hidden><label for="pegar" data-es="Una fila por día y producto, con títulos en la primera fila" data-en="One row per day and product, with headings in the first row">Una fila por día y producto, con títulos en la primera fila</label><textarea id="pegar" rows="8" spellcheck="false" autocomplete="off" aria-describedby="estadoDatos" placeholder="fecha&#9;producto&#9;venta&#9;inventario&#10;2026-11-01&#9;Termo 1 L&#9;6&#9;42&#10;2026-11-02&#9;Termo 1 L&#9;9&#9;33"></textarea><div class="fila"><button class="btn primary" type="button" id="usar" data-es="Usar estos datos" data-en="Use this data">Usar estos datos</button><label class="btn" for="archivo"><span data-es="Abrir CSV" data-en="Open CSV">Abrir CSV</span></label><input class="sr-only" type="file" id="archivo" accept=".csv,.txt,.tsv" aria-label="Abrir un archivo CSV" data-es-aria="Abrir un archivo CSV" data-en-aria="Open a CSV file"></div><p class="vnote" id="estadoDatos" role="status"></p></div><div class="cols-c"><h3 data-es="Columnas que lee, mínimo 28 días" data-en="Columns it reads, at least 28 days">Columnas que lee, mínimo 28 días</h3><div class="tw" tabindex="0" role="group" aria-label="Columnas que lee" data-es-aria="Columnas que lee" data-en-aria="Columns it reads"><table class="vg densa cols"><thead><tr><th scope="col" data-es="Columna" data-en="Column">Columna</th><th scope="col" data-es="Qué lleva" data-en="What it holds">Qué lleva</th></tr></thead><tbody><tr><th scope="row" data-es="Fecha" data-en="Date">Fecha</th><td data-es="Un día por fila" data-en="One day per row">Un día por fila</td></tr><tr><th scope="row" data-es="Producto" data-en="Product">Producto</th><td data-es="Nombre o código" data-en="Name or code">Nombre o código</td></tr><tr><th scope="row" data-es="Venta" data-en="Sales">Venta</th><td data-es="Unidades vendidas ese día" data-en="Units sold that day">Unidades vendidas ese día</td></tr><tr><th scope="row" data-es="Inventario" data-en="Inventory">Inventario</th><td data-es="Unidades al cierre del día" data-en="Units at the end of the day">Unidades al cierre del día</td></tr><tr><th scope="row" data-es="Precio" data-en="Price">Precio</th><td data-es="Opcional: permite ver la venta perdida en pesos" data-en="Optional: shows lost sales as money">Opcional: permite ver la venta perdida en pesos</td></tr><tr><th scope="row" data-es="Plazo" data-en="Lead time">Plazo</th><td data-es="Opcional: días que tarda el proveedor" data-en="Optional: days the supplier takes">Opcional: días que tarda el proveedor</td></tr><tr><th scope="row" data-es="En camino" data-en="On order">En camino</th><td data-es="Opcional: unidades ya pedidas" data-en="Optional: units already ordered">Opcional: unidades ya pedidas</td></tr><tr><th scope="row" data-es="Llegada" data-en="Arrival">Llegada</th><td data-es="Opcional: fecha o días que faltan" data-en="Optional: a date or the days left">Opcional: fecha o días que faltan</td></tr></tbody></table></div></div><p class="lee" data-es="El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página." data-en="The calculation runs in your browser: the data is not sent or stored, and it is erased when you reload the page.">El cálculo corre en tu navegador: los datos no se envían ni se guardan, y se borran al recargar la página.</p></article>
 <article class="panel c-8"><h2 data-es="Productos cargados" data-en="Products loaded">Productos cargados</h2><div class="tw alta" tabindex="0" role="group" aria-label="Productos cargados" data-es-aria="Productos cargados" data-en-aria="Products loaded"><table class="vg densa" id="tCarga"></table></div></article>
 </div></div>
 <footer class="ap-pie"><span data-es="La venta perdida es una estimación: usa el total para decidir y cada producto como indicio." data-en="Lost sales are an estimate: use the total to decide and each product as an indication.">La venta perdida es una estimación: usa el total para decidir y cada producto como indicio.</span><span id="vPer"></span></footer>
@@ -791,20 +909,21 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
 <div class="modal-back" id="mSem"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="semTabT"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><h2 class="modal-title" id="semTabT" tabindex="-1" data-es="Venta perdida por semana" data-en="Lost sales by week">Venta perdida por semana</h2><div class="tw alta" tabindex="0" role="group" aria-label="Venta perdida por semana" data-es-aria="Venta perdida por semana" data-en-aria="Lost sales by week"><table class="vg densa" id="tSem"></table></div></div></div>
 <div class="modal-back pal" id="mPal"><div class="modal" role="dialog" aria-modal="true" aria-label="Buscar" data-es-aria="Buscar" data-en-aria="Search"><input id="palQ" type="text" role="combobox" aria-expanded="false" aria-controls="palL" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Busca una vista, una acción o un dato" data-es-aria="Busca una vista, una acción o un dato" data-en-aria="Search for a view, an action or a figure"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><ul id="palL" role="listbox" aria-label="Resultados" data-es-aria="Resultados" data-en-aria="Results"></ul><p id="palN" role="status" hidden data-es="Nada coincide. Prueba con otra palabra." data-en="Nothing matches. Try another word.">Nada coincide. Prueba con otra palabra.</p></div></div>
 <script id="jdc-app">
-/* JDC aplicación v2 · idioma, tema, menú que se pliega, detalle lateral, buscador (Ctrl K) y vistas. Común a todas las aplicaciones */
+/* JDC aplicación v3 · idioma, tema, menú que se pliega, detalle lateral, buscador (Ctrl K) y vistas. Común a todas las aplicaciones */
 (function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function l(){return H.lang.slice(0,2)==='en'?'en':'es'}
 function textos(){D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l())});
 D.querySelectorAll('[data-es-aria]').forEach(function(e){var t=e.getAttribute('data-'+l()+'-aria');e.setAttribute('aria-label',t);if(e.closest('.ap-util')&&!e.closest('.lang-toggle'))e.title=t});pistas()}
 function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;[['lang',l()],['theme',B.classList.contains('theme-dark')?'dark':'light']].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});if(c)history.replaceState(history.state,'',u)}catch(e){}}
-function cambio(){textos();direccion();D.dispatchEvent(new Event('jdc:cambio'))}
+function barra(){var m=D.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(B).getPropertyValue('--ink').trim()}
+function cambio(){textos();direccion();barra();D.dispatchEvent(new Event('jdc:cambio'))}
 function idioma(x){H.lang=x;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===x;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});cambio()}
 var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
 /* Enlaces al portafolio: llevan el idioma y el tema vigentes */
 ['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,function(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;try{var u=new URL(a.href);u.searchParams.set('lang',l());u.searchParams.set('theme',B.classList.contains('theme-dark')?'dark':'light');a.href=u.href}catch(e){}},true)});
 $('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
-$('tema').addEventListener('click',function(){store.set('jdc-theme',B.classList.toggle('theme-dark')?'dark':'light');cambio()});
+var ct;$('tema').addEventListener('click',function(){B.classList.add('cambia-tema');clearTimeout(ct);ct=setTimeout(function(){B.classList.remove('cambia-tema')},320);store.set('jdc-theme',B.classList.toggle('theme-dark')?'dark':'light');cambio()});
 /* Menú: se pliega a íconos cuando la persona quiere y siempre en pantallas medianas. Plegado, cada ícono dice su nombre al pasar el cursor */
 var pl=$('plegar');
 function pistas(){var si=B.classList.contains('plegado');D.querySelectorAll('.men a,.ap-fin :is(a,button),.ap-busca').forEach(function(a){var x=a.querySelector('span[data-es]');if(si&&x)a.title=x.textContent;else a.removeAttribute('title')})}
@@ -841,22 +960,39 @@ function caber(c){var m=c.querySelector('table'),no=function(){return c.scrollWi
 function cabezas(){D.querySelectorAll('.vista:not([hidden]) .cab').forEach(function(c){var t=c.firstElementChild,f=c.lastElementChild;if(!t||f===t||!f.classList.contains('fila'))return;c.classList.remove('dos');if(f.offsetHeight&&f.offsetTop>=t.offsetTop+t.offsetHeight)c.classList.add('dos')})}
 function tablas(){D.querySelectorAll('.vista:not([hidden]) .tw').forEach(caber)}
 if(window.MutationObserver){var mo=new MutationObserver(function(L){var v=[];L.forEach(function(x){var c=x.target.closest('.tw');if(c&&v.indexOf(c)<0){v.push(c);caber(c)}})});D.querySelectorAll('.vista .tw table').forEach(function(m){mo.observe(m,{childList:true})})}
+/* Lista o tabla más larga que su tarjeta: el borde de abajo se apaga mientras falte por ver */
+function sigue(c){var r=/auto|scroll/.test(getComputedStyle(c).overflowY)&&c.scrollHeight-c.clientHeight>1;c.classList.toggle('sigue-ab',r&&c.scrollHeight-c.clientHeight-c.scrollTop>6);
+/* Una lista larga sin nada que tocar también se recorre con el teclado */
+if(c.matches('.corre')){if(r&&!c.querySelector('a,button,input,select,textarea,[tabindex]'))c.tabIndex=0;else if(c.tabIndex===0)c.removeAttribute('tabindex')}}
+D.addEventListener('scroll',function(e){if(e.target.matches&&e.target.matches('.tw,.corre'))sigue(e.target)},true);
+if(window.ResizeObserver){var rs=new ResizeObserver(function(E){E.forEach(function(x){sigue(x.target.matches('.tw,.corre')?x.target:x.target.parentNode)})});D.querySelectorAll('.vista :is(.tw,.corre)').forEach(function(c){rs.observe(c);if(c.firstElementChild)rs.observe(c.firstElementChild)})}
 addEventListener('resize',function(){cabezas();tablas()});
 /* Vistas: una a la vez, con su título y su pregunta; la dirección la recuerda. Uso: App.vistas(pintar), al final del guion de la aplicación */
 function vistas(pintar){var M=[].slice.call(D.querySelectorAll('#menu a[data-v]')),v=M[0].dataset.v,q=function(x){return M.filter(function(a){return a.dataset.v===x})[0]},an='',tm;
 function nombres(){var a=q(v);$('vTit').textContent=a.getAttribute('data-n-'+l());$('vPreg').textContent=a.getAttribute('data-q-'+l())}
 function dibujar(){cabezas();pintar(v);if([].some.call(D.querySelectorAll('#v-'+v+' .gr-w'),function(c){var b=c.querySelector('svg').viewBox.baseVal;return c.clientWidth&&b&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)}))pintar(v)}
 function poner(x,foco){if(!q(x))return;v=x;D.querySelectorAll('.vista').forEach(function(e){e.hidden=e.id!=='v-'+v});entrar(v);D.querySelectorAll('#menu a[data-v],#mMas a[data-v]').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-if(mas)mas.classList.toggle('act',!D.querySelector('#menu a.fijo[aria-current]'));nombres();dibujar();tablas();if(foco){try{history.replaceState(history.state,'','#vista-'+v)}catch(e){}scrollTo(0,0);$('vTit').focus({preventScroll:true})}}
+if(mas)mas.classList.toggle('act',!D.querySelector('#menu a.fijo[aria-current]'));nombres();dibujar();tablas();if(foco){try{history.replaceState(history.state,'','#vista-'+v)}catch(e){}scrollTo(0,0);$('v-'+v).scrollTop=0;$('vTit').focus({preventScroll:true})}}
 D.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(a){e.preventDefault();cerrar(true);poner(a.dataset.v,true)}});
 function dir(){var h=/^#vista-(\w+)$/.exec(location.hash);return h&&q(h[1])?h[1]:''}
 addEventListener('hashchange',function(){var x=dir();if(x&&x!==v)poner(x,true)});
 addEventListener('resize',function(){var z=innerWidth+'x'+innerHeight;if(z===an||innerWidth<861&&z.split('x')[0]===an.split('x')[0])return;an=z;clearTimeout(tm);tm=setTimeout(dibujar,120)});
 D.addEventListener('jdc:cambio',function(){nombres();dibujar()});an=innerWidth+'x'+innerHeight;poner(dir()||v);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){dibujar();tablas()});
+pestanas(dibujar);
 return{ir:function(x){poner(x,true)},cual:function(){return v}}}
+/* Pestañas de tarjetas: cada .tabs reúne tarjetas con data-t-es y data-t-en. En pantallas bajas se ven de a una (clase «uno»); en las altas, todas. «dibujar» vuelve a pintar los gráficos de la vista */
+function pestanas(dibujar){var alta=matchMedia('(min-height:860px)'),muy=matchMedia('(min-height:1040px)'),ancha=matchMedia('(min-width:1181px)'),G=[];function modo(){G.forEach(function(c){c.classList.toggle('uno',ancha.matches&&(c.classList.contains('fija')||!(c.classList.contains('muy')?muy:alta).matches))})}
+D.querySelectorAll('.tabs').forEach(function(c,j){var P=[].slice.call(c.children),b=D.createElement('div'),B_=P.map(function(p,i){var x=D.createElement('button');x.type='button';x.setAttribute('role','tab');x.id='tab-'+j+'-'+i;p.id=p.id||'tabp-'+j+'-'+i;x.setAttribute('aria-controls',p.id);x.setAttribute('data-es',p.getAttribute('data-t-es'));x.setAttribute('data-en',p.getAttribute('data-t-en'));x.textContent=x.getAttribute('data-'+l());return x});
+function ver(i,foco){P.forEach(function(p,k){p.classList.toggle('a',k===i);B_[k].setAttribute('aria-selected',k===i);B_[k].tabIndex=k===i?0:-1});if(foco){B_[i].focus();dibujar();tablas()}}
+b.className='tabs-b';b.setAttribute('role','tablist');b.append.apply(b,B_);c.prepend(b);G.push(c);
+b.addEventListener('click',function(e){var i=B_.indexOf(e.target.closest('button'));if(i>=0)ver(i,true)});
+b.addEventListener('keydown',function(e){var i=B_.indexOf(D.activeElement),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?P.length-1:-9;if(n>-9){e.preventDefault();ver((n+P.length)%P.length,true)}});ver(0)});modo();[alta,muy,ancha].forEach(function(m){m.addEventListener('change',modo)});if(G.length)dibujar();
+/* Un gráfico cuyo espacio cambió (un texto más largo, otra pestaña) se vuelve a dibujar a su medida */
+if(window.ResizeObserver){var rt,ro=new ResizeObserver(function(E){if(E.some(function(x){var c=x.target,s=c.querySelector('svg'),b=s&&s.viewBox.baseVal;return c.clientWidth&&b&&b.width&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)})){clearTimeout(rt);rt=setTimeout(dibujar,60)}});D.querySelectorAll('.vista .gr-w').forEach(function(c){ro.observe(c)})}}
 /* Ancho real de un rótulo de gráfico (12 px, seminegra), para que ninguno pise a otro */
 var lz;function mide(x){lz=lz||D.createElement('canvas').getContext('2d');lz.font='700 12px '+getComputedStyle(B).fontFamily;return lz.measureText(x).width}
-window.App={mide:mide,abrir:abrir,cerrar:cerrar,idioma:l,vistas:vistas,entrar:entrar,norma:norma};
+barra();
+window.App={mide:mide,pestanas:pestanas,abrir:abrir,cerrar:cerrar,idioma:l,vistas:vistas,entrar:entrar,norma:norma};
 idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es')})();
 </script>
 <script id="quiebres">
